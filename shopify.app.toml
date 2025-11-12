@@ -1,0 +1,42 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "f2e14741ea330549519959274c10b916"
+name = "IncentivePlugin"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Webhook for customers/create - automatically creates referral codes
+  # Temporarily disabled for development - uncomment after approval
+  # [[webhooks.subscriptions]]
+  # topics = [ "customers/create" ]
+  # uri = "/webhooks/customers/create"
+
+  # Webhook for orders/create - processes referrals when purchases are made
+  # Requires protected customer data access
+  # Temporarily disabled for development - uncomment after approval
+  # [[webhooks.subscriptions]]
+  # topics = [ "orders/create" ]
+  # uri = "/webhooks/orders/create"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# write_gift_cards is required to create store credits for referrals
+scopes = "write_products,read_customers,write_customers,read_orders,write_discounts,write_price_rules,write_gift_cards"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]

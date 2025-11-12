@@ -1,0 +1,112 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Shopify Session Storage
+model Session {
+  id          String    @id
+  shop        String
+  state       String
+  isOnline    Boolean   @default(false)
+  scope       String?
+  expires     DateTime?
+  accessToken String
+  userId      BigInt?
+  firstName   String?
+  lastName    String?
+  email       String?
+  accountOwner Boolean  @default(false)
+  locale      String?
+  collaborator Boolean? @default(false)
+  emailVerified Boolean? @default(false)
+}
+
+// Referral Campaign - The program rules set by merchant
+model ReferralCampaign {
+  id            Int      @id @default(autoincrement())
+  shop          String
+  name          String
+  description   String?
+
+  // Both parties get the same amount (Gift-a-Friend model)
+  creditAmount  String   // e.g., "100"
+  currency      String   @default("DKK")
+
+  // Rules
+  minOrderValue String?  // Minimum order value to qualify
+  validityDays  Int      @default(365)
+  maxUsesPerCustomer Int @default(10)
+
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  referrals     Referral[]
+
+  @@index([shop])
+}
+
+// Referral - Individual referral code per customer
+model Referral {
+  id            Int      @id @default(autoincrement())
+  shop          String
+  campaignId    Int
+  campaign      ReferralCampaign @relation(fields: [campaignId], references: [id])
+
+  // Referrer (person who shares the code)
+  referrerCustomerId String
+  referralCode       String @unique
+
+  // Referee (person who uses the code)
+  refereeCustomerId  String?
+  refereeEmail       String?
+  refereeOrderId     String?
+  refereeOrderValue  String?
+
+  // Gift cards / store credits
+  refereeGiftCardCode    String?
+  refereeGiftCardId      String?
+  refereeCreditAmount    String?
+
+  referrerGiftCardCode   String?
+  referrerGiftCardId     String?
+  referrerCreditAmount   String?
+
+  // Status tracking
+  status        String   // pending, completed, rewarded, expired
+  expiresAt     DateTime?
+  completedAt   DateTime?
+  rewardedAt    DateTime?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  events        ReferralEvent[]
+
+  @@index([shop])
+  @@index([referrerCustomerId])
+  @@index([refereeCustomerId])
+  @@index([status])
+}
+
+// Referral Event Log
+model ReferralEvent {
+  id            Int      @id @default(autoincrement())
+  referralId    Int
+  referral      Referral @relation(fields: [referralId], references: [id])
+  shop          String
+  eventType     String   // created, completed, rewarded, expired
+  metadata      String?  // JSON string for additional data
+  createdAt     DateTime @default(now())
+
+  @@index([referralId])
+  @@index([shop])
+}

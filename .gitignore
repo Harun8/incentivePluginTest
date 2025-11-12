@@ -1,0 +1,14 @@
+node_modules
+/.cache
+/build
+/public/build
+.env
+*.db
+*.sqlite
+*.sqlite-journal
+.DS_Store
+.shopify
+.vite
+.react-router
+dist
+prisma/migrations/*/migration.sql
