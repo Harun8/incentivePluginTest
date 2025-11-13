@@ -3,7 +3,7 @@ import { login } from "../../shopify.server";
 import { LoginErrorType } from "@shopify/shopify-app-remix/server";
 
 export const loader = async ({ request }) => {
-  const errors = login(request);
+  const errors = await login(request);
 
   return { errors, polarisTranslations: {} };
 };

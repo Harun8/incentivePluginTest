@@ -2,7 +2,7 @@
 
 client_id = "f2e14741ea330549519959274c10b916"
 name = "IncentivePlugin"
-application_url = "https://example.com"
+application_url = "https://assumption-hose-pine-entry.trycloudflare.com"
 embedded = true
 
 [build]
@@ -39,4 +39,8 @@ api_version = "2026-01"
 scopes = "write_products,read_customers,write_customers,read_orders,write_discounts,write_price_rules,write_gift_cards"
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [
+  "https://assumption-hose-pine-entry.trycloudflare.com/auth/callback",
+  "https://assumption-hose-pine-entry.trycloudflare.com/auth/shopify/callback",
+  "https://assumption-hose-pine-entry.trycloudflare.com/api/auth"
+]

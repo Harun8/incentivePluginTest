@@ -5,7 +5,21 @@
       "Bash(/dev/null)",
       "Bash(test:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(npm run shopify:*)",
+      "Bash(npx shopify app config link:*)",
+      "Bash(cat:*)",
+      "Bash(ngrok version:*)",
+      "Bash(node -c:*)",
+      "Bash(node --version:*)",
+      "Bash(npm:*)",
+      "Bash(nvm list:*)",
+      "Bash(nvm install:*)",
+      "Bash(nvm use:*)",
+      "Bash(nul)",
+      "Bash(dir:*)",
+      "Bash(ngrok config:*)",
+      "Bash(findstr:*)"
     ],
     "deny": [],
     "ask": []

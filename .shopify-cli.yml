@@ -1,0 +1,4 @@
+---
+# Use ngrok for stable tunnel URLs
+tunnel:
+  provider: ngrok
